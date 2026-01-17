@@ -28,16 +28,17 @@ Construir uma solução inicial de IA para processamento de dados médicos, apli
 - ✅ **Análise de Distribuição**: Histogramas e Pairplots para entender o comportamento das variáveis variáveis.
 - ✅ **Correlação**: Matriz de correlação (Heatmap) para identificar variáveis preditoras fortes (ex: `Glucose`, `BMI`, `Age`).
 
-### 2. Pré-processamento
-- **Tratamento de Dados Faltantes**: Substituição de valores zero pela **média** das colunas (validado como superior à mediana neste caso).
+### 2. Pré-processamento e Otimização
+- **Tratamento de Dados Faltantes**: Valores zerados (missing values) identificados em colunas críticas como glicose e insulina foram tratados.
 - **Divisão do Dataset**: 80% para treino e 20% para teste, com estratificação baseada no target.
 - **Escalonamento**: Aplicação de `StandardScaler` para normalizar dados em modelos sensíveis à escala (KNN, Regressão Logística).
+- **Balanceamento de Classes**: Aplicação da técnica **SMOTE** (Synthetic Minority Over-sampling Technique) nos dados de treino. O objetivo foi mitigar o desbalanceamento do target e aumentar a capacidade do modelo em detectar casos positivos (Recall), reduzindo Falsos Negativos.
 
 ### 3. Modelos Treinados
-- **Regressão Logística**: Avaliação de parâmetros de regularização (C).
-- **KNN (K-Nearest Neighbors)**: Otimização do número de vizinhos (Definido K=19 após análise de taxa de erro).
-- **Árvore de Decisão**: Poda da árvore (`max_depth=2`) para evitar overfitting.
-- **Random Forest (Floresta Aleatória)**: Otimização de hiperparâmetros via `GridSearchCV` (n_estimators, max_depth, etc.).
+- **Regressão Logística**: Modelo linear base. Avaliação de parâmetros de regularização (C).
+- **KNN (K-Nearest Neighbors)**: Otimização do número de vizinhos (K=19 escolhido após análise de taxa de erro). Modelo estável.
+- **Árvore de Decisão**: Sofreu com overfitting severo. A poda (`max_depth=2`) foi necessária, resultando em um modelo simplista.
+- **Random Forest (Floresta Aleatória)**: Otimização robusta via `GridSearchCV` (best params: `max_depth=15`, `max_features='log2'`, etc.). Demonstrou o melhor desempenho geral, lidando bem com a complexidade dos dados.
 
 ### 4. Validação e Explicabilidade
 - ✅ **Métricas**: Matriz de Confusão, Acurácia, Precision, Recall e F1-Score.
@@ -45,16 +46,23 @@ Construir uma solução inicial de IA para processamento de dados médicos, apli
 - ✅ **SHAP Values**: Análise com `shap.force_plot` e `shap.summary_plot` para explicar a importância das features em cada modelo.
 - ✅ **Visualização de Árvore**: Uso de `dtreeviz` para interpretar as regras de decisão.
 
-## 🏆 Resultados Obtidos
+## 🏆 Resultados Obtidos e Conclusão
 
-Foram avaliados quatro modelos de classificação. O **Random Forest (Floresta Aleatória)** apresentou o melhor desempenho geral, sendo o modelo escolhido para a solução.
+Diversos modelos de classificação foram treinados e avaliados. O **Random Forest (Floresta Aleatória)** destacou-se como a melhor solução para o problema.
 
-| Modelo               | Acurácia | AUC  | Conclusão                         |
-|----------------------|----------|------|-----------------------------------|
-| **Floresta Aleatória**   | **75.32%**   | **0,81** | **Melhor modelo global. Equilibrado.**            |
-| KNN                  | 72,73%   | 0,79 | Bom desempenho, útil para triagem inicial.       |
-| Regressão Logística  | 70.78%   | 0,81 | Bom para entender relações lineares (ex: Glicose). |
-| Árvore de Decisão    | 68,83%   | 0,69 | Desempenho inferior e instável.   |
+| Modelo | Acurácia | AUC | F1-Score (Diabetes) | Status |
+|:---|:---:|:---:|:---:|:---|
+| **Random Forest (sem SMOTE)** | **75.32%** | **0.81** | **0.62** | **Vencedor: Melhor equilíbrio geral.** |
+| **Random Forest (com SMOTE)** | 72.73% | 0.79 | 0.63 | Aumento de Recall, mas perde Precisão. |
+| **KNN** | 72.73% | 0.79 | 0.60 | Bom desempenho, segunda melhor opção. |
+| **Reg. Logística** | 70.78% | 0.81 | 0.59 | Conservador. Alta especificidade. |
+| **Árvore Decisão** | 68.83% | 0.69 | 0.46 | Instável e desempenho inferior. |
+
+### Experimentação com SMOTE
+Foi realizada uma etapa de otimização aplicando **SMOTE** para balancear as classes no treino.
+- **Resultado**: O modelo "com SMOTE" obteve um aumento no **Recall** (de ~57% para ~67%) para a classe **Diabetes**.
+- **Impacto Clínico**: Embora a acurácia geral tenha caído ligeiramente (de 75% para 73%), o modelo tornou-se mais sensível para detectar doentes (menos Falsos Negativos), o que é crítico em diagnósticos médicos. No entanto, o aumento de Falsos Positivos também foi observado.
+- **Decisão Final**: O modelo **Random Forest** (validado com e sem SMOTE) mostrou-se a arquitetura mais confiável. A versão final pode priorizar o Recall (com SMOTE) ou a Precisão (sem SMOTE) dependendo da estratégia clínica (triagem agressiva vs diagnósticos precisos). Nossa análise recomenda o uso do Random Forest como base sólida para o sistema.
 
 ## 🗂️ Estrutura do Projeto
 
