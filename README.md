@@ -64,14 +64,32 @@ Foi realizada uma etapa de otimização aplicando **SMOTE** para balancear as cl
 - **Impacto Clínico**: Embora a acurácia geral tenha caído ligeiramente (de 75% para 73%), o modelo tornou-se mais sensível para detectar doentes (menos Falsos Negativos), o que é crítico em diagnósticos médicos. No entanto, o aumento de Falsos Positivos também foi observado.
 - **Decisão Final**: O modelo **Random Forest** (validado com e sem SMOTE) mostrou-se a arquitetura mais confiável. A versão final pode priorizar o Recall (com SMOTE) ou a Precisão (sem SMOTE) dependendo da estratégia clínica (triagem agressiva vs diagnósticos precisos). Nossa análise recomenda o uso do Random Forest como base sólida para o sistema.
 
+## 🎯 Demonstração Online
+
+O modelo treinado está disponível em uma aplicação interativa no **Hugging Face Spaces**! Você pode testar o sistema de detecção de diabetes sem precisar configurar o ambiente local.
+
+**🔗 Acesse aqui**: [Detector de Diabetes - Tech Challenge 8IADT](https://huggingface.co/spaces/rodrigoaraujorosa/detector-diabetes-techchalenge-8iadt)
+
+A aplicação permite:
+- Inserir dados clínicos de pacientes
+- Obter predições em tempo real usando o modelo Random Forest treinado
+- Experimentar diferentes cenários e visualizar os resultados
+
+### 📸 Preview da Aplicação
+
+![Aplicação de Detecção de Diabetes](images/app-demo.png)
+
+*Interface interativa do detector de diabetes mostrando os parâmetros clínicos e resultado da predição em tempo real.*
+
 ## 🗂️ Estrutura do Projeto
 
 ```
 ├── data/
 │   ├── raw/                    # Dados brutos (diabetes.csv)
+├── images/
+│   └── app-demo.png            # Preview da aplicação
 ├── notebooks/
-│   └── FIAP_AI_para_DEVs_8IADT_Fase_1_Tech_Chalenge.ipynb  # Notebook principal com toda a análise
-├── README.md                   # Documentação do projeto
+│   └── FIAP_AI_para_DEVs_8IADT_Fase_1_Tech_Chalenge.ipynb  # Notebook principal com ├── README.md                   # Documentação do projeto
 ├── requirements.txt            # Dependências do projeto
 └── requirements-dev.txt        # Dependências de desenvolvimento
 ```

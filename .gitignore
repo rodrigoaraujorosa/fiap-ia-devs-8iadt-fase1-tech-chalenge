@@ -144,7 +144,6 @@ Thumbs.db
 
 # Project specific
 ml_project.log
-*.pkl
 *.joblib
 
 # Temporary files
